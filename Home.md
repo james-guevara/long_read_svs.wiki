@@ -2,8 +2,8 @@ Welcome to the long_read_svs wiki!
 
 Here, I'll be describing the long-read SV calling pipeline. It's pretty straightforward with 1 or 2 tricky parts.
 
-First of all, what are SVs?
-Answer:
+First of all, what are SVs? Why should we care?
+Answer: Probably go over heritability, genetic architecture of autism. Basic facts about SVs...
 
 Secondly, why use long reads? What are long reads? Why not use short reads?
 Answer: should include diagrams of SVs, reads from ONT vs. reads from PacBio vs. reads from Illumina
