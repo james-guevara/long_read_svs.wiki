@@ -27,8 +27,14 @@ I'll walk through each step:
 
 
 Phasing
-Humans are diploid, so each read at a particular region can be assigned a haplotype (either the read comes from the mother or the father). We can then phase the variants in the VCF for that particular individual. We can also provide a pedigree file as input.
+Whatshap's phasing algorithm uses long reads to phase variants in a VCF (read-based phasing), allowing one to determine which variants reside on the same copy of a chromosome.
 
+Why do we care about phasing?
+- imputation of low-frequency variants
+- analysis of compound heterozygosity
+- validation of de novo variants possibly (on PacBio HiFi data)
+
+Whatshap's haplotag algorithm can then be run to assign each read a haplotype. 
 ![image](https://user-images.githubusercontent.com/2726542/216790447-dff70572-b1ca-4408-9548-a222feefb214.png)
 
 
