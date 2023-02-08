@@ -39,14 +39,18 @@ This is a flowchart of the pipeline (implemented in Nextflow):
 
 
 Why use Nextflow?
+
 Pros
+
 - Automated
 - Portable (others can get your pipeline and run it themselves)
 - Reproducible (mostly due to singularity/docker containers, and conda envs to a limited extent)
 - Outputs useful logs that tell you about CPU, memory usage, job failures
 - Helpful community
 - nf-core modules: people write modules for common tools people use (e.g. samtools, minimap2) so that the user doesn’t have to reinvent the wheel
+
 Cons
+
 - Can be hard to use at first, clunky (e.g. making configuration file)
 - Written in groovy (superset of Java language), which I doubt many people are familiar with (compared to Snakemake, which is written in Python)
 - Might have to do some legwork (initially) to make it portable and reproducible (e.g. might have to make containers yourself, make sure all the tools are integrated into the workflow in a straightforward way)
