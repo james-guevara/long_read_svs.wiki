@@ -119,3 +119,13 @@ We'd like to have a unified set of SV calls across multiple callers and ultimate
 Next steps...
 
 Use Sniffles2 for joint-genotyping? It's supposed to be much faster.
+
+
+References:
+
+https://www.biorxiv.org/content/10.1101/2022.04.04.487055v1
+https://web.archive.org/web/20230207210115/https://cmdcolin.github.io/posts/2022-02-06-sv-sam
+https://web.archive.org/web/20230208221401/https://www.pacb.com/wp-content/uploads/Structural-Variant-Detection-in-SMRT-Link.pdf
+https://web.archive.org/web/20230208221515/http://files.pacb.com/Training/IntroductiontoSMRTbellTemplatePreparation/story_content/external_files/Introduction%20to%20SMRTbell%E2%84%A2%20Template%20Preparation.pdf
+https://youtu.be/J9TZBUwAEQo
+https://gatk.broadinstitute.org/hc/en-us/articles/360035531812-GVCF-Genomic-Variant-Call-Format
