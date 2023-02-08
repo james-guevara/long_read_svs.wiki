@@ -4,6 +4,9 @@ Here, I'll be describing the long-read SV calling pipeline. It's pretty straight
 
 First of all, what are SVs? Why should we care?
 Answer: Probably go over heritability, genetic architecture of autism. Basic facts about SVs...
+- deletions, duplications, insertions, inversions, translocations or some combination thereof that are 50bp or longer
+- studies have shown that insertions amount to half of SVs found in human genome
+- how much do SVs take of human genome? (compared to other variants) 
 
 Secondly, why use long reads? What are long reads? Why not use short reads?
 Answer: should include diagrams of SVs, reads from ONT vs. reads from PacBio vs. reads from Illumina
@@ -48,6 +51,15 @@ PedMEC problem
 
 Whatshap's haplotag algorithm can then be run to assign each read a haplotype.
 
+
+3. Variant calling
+The basic idea for variant calling is to look at high-quality aligned reads that align imperfectly to the reference genome (GRCh38 in our case), i.e. there is evidence of variation. Each aligned read has a CIGAR string ("compact idiosyncratic gapped alignment report") that tells you how many bases match the reference, how many bases are inserted, how many are deleted, and how many mismatches there are with respect to the reference genome.
+
+Also, different parts of an individual read can align to different parts of the reference genome (e.g. different parts of a read align to regions in different chromosomes, or to different parts of a genome due to a deletion). In this case of a "split read", one part of the aligned read would be marked as the "primary" alignment, and the other parts would be marked as "supplementary alignments". Each "primary" alignment will contain information about supplementary alignments, each of which also has its own CIGAR string.
+
+The CIGAR strings of the aligned reads are generally what are used for identifying variation in the genome. If several high-quality reads find evidence for variation in the same part of the genome and the evidence is similar enough (e.g. the CIGAR string has insertions at roughly the same location), these reads can be clustered, and if there are enough evidence, then a variant can be called at that location (again, depending on what's in the CIGAR string).
+
+
 4. Merging
 
 We'd like to have a unified set of SV calls across multiple callers and ultimately across individuals. We'd also like to genotype the same SVs across individuals (in the next step). However, the set of SV calls for each individual will almost certainly have differing breakpoints or coordinate representations even though some of them would be the same underlying SV (e.g. a common SV in the population). There are multiple methods for merging SVs, but we use Jasmine for to merge these variants obtained from long-read sequencing.
@@ -57,5 +69,6 @@ We'd like to have a unified set of SV calls across multiple callers and ultimate
 
 
 Problems:
-
-
+General problems
+- lack of high quality benchmarks for inversions and translocations or complex SVs more broadly
+- 
