@@ -109,3 +109,8 @@ Example of variant calling algorithm (PBSV):
 We'd like to have a unified set of SV calls across multiple callers and ultimately across individuals. We'd also like to genotype the same SVs across individuals (in the next step). However, the set of SV calls for each individual will almost certainly have differing breakpoints or coordinate representations even though some of them would be the same underlying SV (e.g. a common SV in the population). There are multiple methods for merging SVs, but we use Jasmine for to merge these variants obtained from long-read sequencing.
 
 ![image](https://user-images.githubusercontent.com/2726542/217441239-2fcc9d12-eeca-4f92-bcaf-57f834514bba.png)
+
+
+Next steps...
+
+Use Sniffles2 genotyper
