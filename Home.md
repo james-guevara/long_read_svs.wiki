@@ -113,4 +113,4 @@ We'd like to have a unified set of SV calls across multiple callers and ultimate
 
 Next steps...
 
-Use Sniffles2 genotyper
+Use Sniffles2 for joint-genotyping? It's supposed to be much faster.
