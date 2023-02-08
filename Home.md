@@ -65,6 +65,7 @@ I'll walk through each step:
 
 
 (1) Alignment
+
 Align raw reads to a reference genome (GRCh38) using Minimap2. Minimap2 uses a seed-chain-align approach. Basically, uses a heuristic to find local alignments with small exact "seeds", and then extend and combine them.
 
 <img width="629" alt="image" src="https://user-images.githubusercontent.com/2726542/217622520-692d69a1-56f9-460b-aac4-e4f352408e03.png">
