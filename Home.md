@@ -124,9 +124,16 @@ Use Sniffles2 for joint-genotyping? It's supposed to be much faster.
 References:
 
 https://www.biorxiv.org/content/10.1101/2022.04.04.487055v1
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4908360/
+https://blogs.iu.edu/ncgas/2021/11/29/introduction-to-ont-nanopore-sequencing/
 https://www.sciencedirect.com/science/article/pii/S1672022915001345
 https://web.archive.org/web/20230207210115/https://cmdcolin.github.io/posts/2022-02-06-sv-sam
 https://web.archive.org/web/20230208221401/https://www.pacb.com/wp-content/uploads/Structural-Variant-Detection-in-SMRT-Link.pdf
 https://web.archive.org/web/20230208221515/http://files.pacb.com/Training/IntroductiontoSMRTbellTemplatePreparation/story_content/external_files/Introduction%20to%20SMRTbell%E2%84%A2%20Template%20Preparation.pdf
 https://youtu.be/J9TZBUwAEQo
 https://gatk.broadinstitute.org/hc/en-us/articles/360035531812-GVCF-Genomic-Variant-Call-Format
+https://seqan.readthedocs.io/en/seqan-v1.4.2/Tutorial/SeedAndExtend.html
+https://www.biorxiv.org/content/10.1101/2021.05.27.445886v1
+https://homolog.us/blogs/bioinfo/2017/10/25/intro-minimizer/
+https://blogs.iu.edu/ncgas/2021/09/17/introduction-to-illumina-sequencing/
+https://thesequencingcenter.com/knowledge-base/de-novo-assembly/
