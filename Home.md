@@ -34,9 +34,18 @@ Why do we care about phasing?
 - analysis of compound heterozygosity
 - validation of de novo variants possibly (on PacBio HiFi data)
 
-Whatshap's haplotag algorithm can then be run to assign each read a haplotype. 
+Whatshap phase is a dynamic programming algorithm that solves the wMEC (weighted Minimum Error Correction) problem of flipping alleles in a (Variant x Read) matrix until the reads can be partitioned into 2 haplotypes. (The wMEC differs from the standard MEC problem by taking Phred quality scores into account.) For dealing with long reads, which can be noisy, whatshap phase re-aligns reads to modified reference sequences that incorporate alternative alleles found in the input VCF (that is to be phased), and the alignment with a higher score has its alleles written into the (Variant x Read) matrix. Whatshap phase also selects informative reads to use when building the allele matrix (so that read coverage doesn't exceed a threshold).
+
+PedMEC is a further modification to the wMEC problem that takes into account pedigree information such that the solution is in accordance with Mendelian inheritance and recombination.
+
+wMEC  problem
 ![image](https://user-images.githubusercontent.com/2726542/216790447-dff70572-b1ca-4408-9548-a222feefb214.png)
 
+PedMEC problem
+![image](https://user-images.githubusercontent.com/2726542/217390833-dcf95b16-5def-4129-9b00-ad6551366a25.png)
+
+
+Whatshap's haplotag algorithm can then be run to assign each read a haplotype. 
 
 
 Problems:
