@@ -3,25 +3,54 @@ Welcome to the long_read_svs wiki!
 Here, I'll be describing the long-read SV calling pipeline. It's pretty straightforward with 1 or 2 tricky parts.
 
 First of all, what are SVs? Why should we care?
-Answer: Probably go over heritability, genetic architecture of autism. Basic facts about SVs...
+Answer: Probably go over heritability, genetic architecture of autism. 
+
+Basic facts about SVs...
 - deletions, duplications, insertions, inversions, translocations or some combination thereof that are 50bp or longer
 - studies have shown that insertions amount to half of SVs found in human genome
 - how much do SVs take of human genome? (compared to other variants) 
 
 Secondly, why use long reads? What are long reads? Why not use short reads?
-Answer: should include diagrams of SVs, reads from ONT vs. reads from PacBio vs. reads from Illumina
-Pitfalls from using PacBio reads (coverage, trying to use subreads but noisy)
+Why long reads?
+- need long reads to more accurately detect SVs in our case
+- also used for making a new reference genome (T2T)
 
-Third, explain the cohort.
-Answer: a few hundred samples
+ONT:
+
+<img width="404" alt="image" src="https://user-images.githubusercontent.com/2726542/217622856-d3e08efb-1f41-4ae3-8065-5f91581aee3e.png">
+
+- uses nanopore that ratchets strand of DNA through
+- as DNA goes through, different currents can be measured corresponding to different bases
+- long but noisy reads (87 to 98% accuracy)
+
+PacBio:
+
+![image](https://user-images.githubusercontent.com/2726542/217622923-4cf31659-ae07-495e-bfa8-6805356b3c50.png)
+
+- ligates "hairpins" to DNA to make a SMRTbell, which diffuses into a ZMW (zero-mode wave guide)
+- polymerase binds to hairpins, and fluroescent nucleotides are introduced into SMRTcell which are incorporated by polymerase and outputs light emission that corresponds to base
+- if polymerase lasts long enough, can keep sequencing multiple strands to generate "subreads", which we can then use to create a high-quality consensus sequence (CCS HiFi)
+
 
 
 This is a flowchart of the pipeline (implemented in Nextflow):
+
 ![image](https://user-images.githubusercontent.com/2726542/217437337-959992a3-8437-402a-8624-5c8e81fd6ef6.png)
 
 
-Fourth, why use Nextflow?
-Answer: easier to deploy, immutable containers
+Why use Nextflow?
+Pros
+- Automated
+- Portable (others can get your pipeline and run it themselves)
+- Reproducible (mostly due to singularity/docker containers, and conda envs to a limited extent)
+- Outputs useful logs that tell you about CPU, memory usage, job failures
+- Helpful community
+- nf-core modules: people write modules for common tools people use (e.g. samtools, minimap2) so that the user doesn’t have to reinvent the wheel
+Cons
+- Can be hard to use at first, clunky (e.g. making configuration file)
+- Written in groovy (superset of Java language), which I doubt many people are familiar with (compared to Snakemake, which is written in Python)
+- Might have to do some legwork (initially) to make it portable and reproducible (e.g. might have to make containers yourself, make sure all the tools are integrated into the workflow in a straightforward way)
+- For debugging, probably have to learn more Unix (environmental variables in particular, screen sessions)
 
 I'll walk through each step:
 1. alignment (using minimap2)
@@ -32,7 +61,10 @@ I'll walk through each step:
 
 
 (1) Alignment
-Align raw reads to a reference genome (GRCh38) using Minimap2. Minimap2 uses a seed-
+Align raw reads to a reference genome (GRCh38) using Minimap2. Minimap2 uses a seed-chain-align approach. Basically, uses a heuristic to find local alignments with small exact "seeds", and then extend and combine them.
+
+<img width="629" alt="image" src="https://user-images.githubusercontent.com/2726542/217622520-692d69a1-56f9-460b-aac4-e4f352408e03.png">
+
 
 (2) Phasing
 
@@ -66,16 +98,14 @@ Also, different parts of an individual read can align to different parts of the 
 
 The CIGAR strings of the aligned reads are generally what are used for identifying variation in the genome. If several high-quality reads find evidence for variation in the same part of the genome and the evidence is similar enough (e.g. the CIGAR string has insertions at roughly the same location), these reads can be clustered, and if there are enough evidence, then a variant can be called at that location (again, depending on what's in the CIGAR string).
 
+Example of variant calling algorithm (PBSV):
+
+![image](https://user-images.githubusercontent.com/2726542/217623301-0e4f1c10-e83e-46dd-91d7-aae4a69afd59.png)
+
+
 
 (4) Merging
 
 We'd like to have a unified set of SV calls across multiple callers and ultimately across individuals. We'd also like to genotype the same SVs across individuals (in the next step). However, the set of SV calls for each individual will almost certainly have differing breakpoints or coordinate representations even though some of them would be the same underlying SV (e.g. a common SV in the population). There are multiple methods for merging SVs, but we use Jasmine for to merge these variants obtained from long-read sequencing.
 
 ![image](https://user-images.githubusercontent.com/2726542/217441239-2fcc9d12-eeca-4f92-bcaf-57f834514bba.png)
-
-
-
-Problems:
-General problems
-- lack of high quality benchmarks for inversions and translocations or complex SVs more broadly
-- 
